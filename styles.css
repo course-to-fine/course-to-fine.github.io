@@ -88,6 +88,11 @@ li + li {
   margin-top: 0.45rem;
 }
 
+code {
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 0.95em;
+}
+
 a {
   color: var(--link);
   text-underline-offset: 0.15em;

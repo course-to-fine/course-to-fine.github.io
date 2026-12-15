@@ -6,9 +6,9 @@ GitHub Pages serves this repository at [course-to-fine.github.io](https://course
 
 ## Page
 
-- `index.html` and `styles.css` are the placeholder.
+- `index.html` and `styles.css` are the team page, including public notes on the problem and the Virtual SEM.
 - `.nojekyll` keeps Pages from running a Jekyll build.
 
 **Notes**
 
-- This page links only to public hackathon material.
+- Private campaign writeups stay in the private repositories. This page uses only public hackathon material.
