@@ -6,6 +6,9 @@
   --rule: #d4cdc0;
   --link: #0b4f6c;
   --focus: #c4551a;
+  --hero: #0c0b09;
+  --hero-ink: #f3efe6;
+  --hero-muted: #cfc6b8;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -33,10 +36,57 @@ body {
   line-height: 1.5;
 }
 
-main {
-  max-width: 38rem;
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 70vh;
+  overflow: hidden;
+  background: var(--hero);
+  color: var(--hero-ink);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-scrim {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(12, 11, 9, 0.94) 0%,
+    rgba(12, 11, 9, 0.82) 46%,
+    rgba(12, 11, 9, 0) 100%
+  );
+}
+
+.hero-copy {
+  width: 100%;
+  max-width: 48rem;
   margin: 0 auto;
-  padding: 4.5rem 1.5rem 5rem;
+  padding: 4.5rem 1.5rem 2.5rem;
+}
+
+.hero .kicker {
+  color: var(--hero-muted);
+}
+
+.hero .lede {
+  margin-bottom: 0;
+  color: var(--hero-ink);
+}
+
+main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
 }
 
 .kicker {
@@ -105,4 +155,36 @@ a:hover {
 a:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
+}
+
+figure {
+  margin: 0 0 1.25rem;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--hero);
+}
+
+figcaption {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.examples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 0.85rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+@media (max-width: 720px) {
+  .examples {
+    grid-template-columns: 1fr;
+  }
 }

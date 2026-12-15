@@ -4,14 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Course to Fine</title>
-  <meta name="description" content="Course to Fine team page for the Machine Learning for Microscopy Hackathon 3.">
+  <meta name="description" content="Course to Fine team page for the Machine Learning for Microscopy Hackathon 3, with a first MEMS survey from the Virtual SEM.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="hero">
+    <img class="hero-bg" src="assets/mems-overview.png" alt="SEM mosaic of a MEMS die: gears, a comb, a folded spring, and bond pads.">
+    <div class="hero-scrim">
+      <div class="hero-copy">
+        <p class="kicker">Machine Learning for Microscopy Hackathon 3</p>
+        <h1>Course to Fine</h1>
+        <p class="lede">Team page for the Universal SEM Defect Hunt, Dec 15–17, 2026.</p>
+      </div>
+    </div>
+  </header>
   <main>
-    <p class="kicker">Machine Learning for Microscopy Hackathon 3</p>
-    <h1>Course to Fine</h1>
-    <p class="lede">Team page for the Universal SEM Defect Hunt, Dec 15–17, 2026.</p>
+    <h2>First survey</h2>
+    <p>Sandbox survey of one MEMS die on the educational Virtual SEM. Yellow marks are provisional bead candidates. This is not a scored attempt.</p>
+    <figure class="survey-shot">
+      <img src="assets/mems-candidates.png" alt="The same MEMS mosaic with yellow marks on provisional bead candidates.">
+      <figcaption>Candidate map for the sandbox survey. Yellow marks are provisional, not a scored result.</figcaption>
+    </figure>
+    <div class="examples">
+      <figure>
+        <img src="assets/example-gears.png" alt="SEM close-up of MEMS gears with a bead on one tooth.">
+        <figcaption>Gears, with a bead on a tooth.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/example-comb.png" alt="SEM close-up of a MEMS comb with fingers of increasing length.">
+        <figcaption>Comb fingers.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/example-spring.png" alt="SEM close-up of a folded spring with a bead beside it.">
+        <figcaption>Folded spring, with a bead beside it.</figcaption>
+      </figure>
+    </div>
 
     <h2>Problem</h2>
     <p>One agent controls a virtual scanning electron microscope that starts misaligned, at an unknown place on the sample. It has to find or measure a defect: particles, cracks, broken connections, or fabrication defects.</p>
