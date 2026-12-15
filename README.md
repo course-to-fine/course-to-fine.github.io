@@ -11,5 +11,4 @@ GitHub Pages serves this repository at [course-to-fine.github.io](https://course
 
 **Notes**
 
-- Project code stays private until the end of the competition.
 - This page links only to public hackathon material.
