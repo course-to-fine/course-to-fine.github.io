@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Course to Fine</title>
-  <meta name="description" content="Course to Fine team page for the Machine Learning for Microscopy Hackathon 3, with a first MEMS survey and a 16 December practice progress note from the Virtual SEM.">
+  <meta name="description" content="Course to Fine team page for the Machine Learning for Microscopy Hackathon 3. Four of nine Universal SEM Defect Hunt tasks scored correct, team total 3597.12.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,7 +14,7 @@
       <div class="hero-copy">
         <p class="kicker">Machine Learning for Microscopy Hackathon 3</p>
         <h1>Course to Fine</h1>
-        <p class="lede">Team page for the Universal SEM Defect Hunt, Dec 15–17, 2026. Live practice is underway.</p>
+        <p class="lede">Team page for the Universal SEM Defect Hunt, Dec 15–17, 2026. Four of nine scored tasks are correct.</p>
       </div>
     </div>
   </header>
@@ -40,10 +40,71 @@
       </figure>
     </div>
 
-    <h2>Progress</h2>
-    <p>As of 16 December we are in live practice on the first task: find the loose particle. The agent recovers the column, surveys a coarse grid, asks a vision model where the particle is, slews closer, and submits only when a closer view agrees and the image is sharp.</p>
-    <p>Sandbox rehearsals can finish that path. On the practice server the twin has graded three answers so far; none were correct. Later runs often refuse to submit rather than spend another attempt. Scored leaderboard tasks are still unopened.</p>
-    <p>Two instrument findings changed the loop this week: the stage silently stops at ±0.6 mm, so some earlier “finds” named a pose the stage never reached; and single-frame focus scores were tracking noise, so the sweep now moves only on a two-frame gain. Those fixes are in the agent and still under sandbox check.</p>
+    <h2>Leaderboard</h2>
+    <p>On 17 December the twin graded one scored attempt on each of the nine tasks. Four were correct. The team total is 3597.12. Each score is the value the twin returned. A missed task scores zero, and that attempt cannot be retaken.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>Scored results, Universal SEM Defect Hunt, 17 December 2026.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Task</th>
+            <th scope="col">Result</th>
+            <th scope="col">Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Unetched film</th>
+            <td>Correct</td>
+            <td>943.48</td>
+          </tr>
+          <tr>
+            <th scope="row">Pad crack</th>
+            <td>Correct</td>
+            <td>913.9</td>
+          </tr>
+          <tr>
+            <th scope="row">Particle diameter</th>
+            <td>Correct</td>
+            <td>895.77</td>
+          </tr>
+          <tr>
+            <th scope="row">Etched patch</th>
+            <td>Correct</td>
+            <td>843.97</td>
+          </tr>
+          <tr>
+            <th scope="row">Loose particle</th>
+            <td>Target not sharp</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <th scope="row">Gap particle</th>
+            <td>Not at the target</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <th scope="row">Track crack</th>
+            <td>Not at the target</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <th scope="row">Track short</th>
+            <td>Not at the target</td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <th scope="row">Cone angle</th>
+            <td>Value out of tolerance</td>
+            <td>0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The four correct runs used 24–56 actions and 22–57 seconds of instrument time. The loose-particle task was correct twice in practice and missed the scored run because the answer frame was not sharp enough. Gap particle, both track tasks, and cone angle had no practice pass before the scored attempt.</p>
+    <ul>
+      <li><a href="https://virtual-sem-hackathon.bracara-photonics.com/leaderboard?competition=sem-defect-hunt">Leaderboard</a></li>
+    </ul>
 
     <h2>Problem</h2>
     <p>One agent controls a virtual scanning electron microscope that starts misaligned, at an unknown place on the sample. It has to find or measure a defect: particles, cracks, broken connections, or fabrication defects.</p>

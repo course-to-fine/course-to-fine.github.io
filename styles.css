@@ -168,12 +168,53 @@ figure img {
   background: var(--hero);
 }
 
-figcaption {
+figcaption,
+caption {
   margin-top: 0.45rem;
   color: var(--muted);
   font-family: "Source Sans 3", "Segoe UI", sans-serif;
   font-size: 0.85rem;
   line-height: 1.35;
+  text-align: left;
+}
+
+.table-wrap {
+  margin: 0.5rem 0 1.25rem;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 1rem;
+}
+
+caption {
+  margin: 0 0 0.6rem;
+  caption-side: bottom;
+}
+
+th,
+td {
+  padding: 0.4rem 0.75rem 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  font-weight: 400;
+}
+
+th[scope="col"] {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+td:last-child,
+th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .examples {
