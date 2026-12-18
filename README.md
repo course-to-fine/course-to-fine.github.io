@@ -7,6 +7,7 @@ GitHub Pages serves this repository at [course-to-fine.github.io](https://course
 ## Page
 
 - `index.html` and `styles.css` are the team page, including public notes on the problem and the Virtual SEM, a sandbox MEMS survey, and the 17 December scored results.
+- `instrument.html` is how the agent ran the Virtual SEM and what each of the nine defects took, with each claim checked against the SEM literature (Valency). Its source is `docs/INSTRUMENT_WRITEUP.md` in sem-defect-hunt-claude.
 - `writeup.html` is the 1–2 page project writeup (approach, results, success, postmortem). It prints to two Letter pages.
 - `slides/` is the seven-slide video deck (open, problem, approach, run, lessons, postmortem, close). `run.html` replays a real scored run step by step from `assets/run/`. Open `slides/open.html` full-screen at 1920×1080; arrow keys or space step through it. `video-script.md` is the narration, with timings and a shot list.
 - `assets/` holds the survey frames: the die mosaic, the candidate map, three close-ups, and two scored answer frames (`scored-*.jpg`).

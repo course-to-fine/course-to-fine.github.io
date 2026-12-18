@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operating the Virtual SEM, and what each defect took</title>
+  <meta name="description" content="How our agent ran the Virtual SEM in the Universal SEM Defect Hunt, what it took to find each of the nine defects, and how each operating claim holds up against the SEM literature, searched with the Valency MCP.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="writeup">
+  <main>
+    <p class="crumb"><a href="./">Course to Fine</a> · <a href="writeup.html">Project writeup</a></p>
+    <p class="kicker">Machine Learning for Microscopy Hackathon 3 · Universal SEM Defect Hunt · Written Dec 18, 2026</p>
+    <h1>Operating the Virtual SEM, and what each defect took</h1>
+    <p class="lede">How our agent ran a misaligned virtual SEM through nine one-shot defect hunts, what it took to find each defect, and how each thing we learned from the twin holds up against the published SEM literature, searched with the Valency MCP.</p>
+    <p>This page follows the <a href="https://github.com/course-to-fine/sem-defect-hunt-claude/blob/main/FINAL_REPORT.md">scored run</a>, the <a href="https://github.com/course-to-fine/sem-defect-hunt-claude/blob/main/ADDENDUM.md">practice probes</a> and the <a href="https://github.com/course-to-fine/sem-defect-hunt-claude/blob/main/POSTSCRIPT.md">last experiment</a>. Team Course to Fine, MLM3 challenge 3.2.</p>
+<p>This page covers two things:</p>
+<ol type="1">
+<li>How the agent ran the instrument.</li>
+<li>What it took to find, or fail to find, each of the nine defects.</li>
+</ol>
+<p>Every result comes from a verdict the twin returned. Each operating claim is then checked against the published SEM literature, using the <a href="https://www.valency.io/">Valency</a> literature MCP.</p>
+<h2>How the literature was used</h2>
+<ul class="points">
+<li><strong>Searched after the run.</strong> The searches were run on 2026-12-18. This agent's design was driven by the twin's verdicts, not by papers. The literature here tests whether what we learned from the twin matches known SEM behaviour; it did not shape the scored code. (The first agent, <code>sem-defect-hunt-agent</code>, did use Valency at design time; its ledger is cited where relevant.)</li>
+<li><strong>Provenance.</strong> 19 semantic searches; the raw responses are in <a href="https://github.com/course-to-fine/sem-defect-hunt-claude/tree/main/docs/valency/raw"><code>docs/valency/raw/</code></a>, and the queries in <a href="https://github.com/course-to-fine/sem-defect-hunt-claude/blob/main/docs/valency/README.md"><code>docs/valency/README.md</code></a>. Every paper cited below appeared in those results, and each claim attributed to a paper is taken from its abstract as Valency returned it.</li>
+<li><strong>Tags.</strong> Each claim carries one tag, using the first agent's scheme:</li>
+</ul>
+<div class="table-wrap"><table class="notes">
+<thead>
+<tr class="header">
+<th>Tag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>historic_confirm</code></td>
+<td>Matches a known SEM result</td>
+</tr>
+<tr class="even">
+<td><code>consistent_nuance</code></td>
+<td>Same direction; different instrument, sample or scale</td>
+</tr>
+<tr class="odd">
+<td><code>literature_gap</code></td>
+<td>No comparable published result found; do not read as a discovery</td>
+</tr>
+<tr class="even">
+<td><code>twin_fact</code></td>
+<td>A property of this twin's API or grader, learned from verdicts; not a physics claim</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Part 1: operating the instrument</h2>
+<h3>1.1 Starting state: undo the misalignment in one action</h3>
+<p>Each challenge starts with the column misaligned at an unknown stage position: tilt, rotation, beam shift, stigmation and focus are all off. <code>ops.recover</code> puts everything back in <strong>one batched set</strong> (one action):</p>
+<ul class="points">
+<li>tilt, rotation, beam shift and stig set to 0;</li>
+<li>focus set to the working distance readout;</li>
+<li>column alignment knobs (gun tilt/shift, aperture, scan) set to 0;</li>
+<li>detector and kV chosen per task, resolution 1024×768.</li>
+</ul>
+<p>Tag: <code>twin_fact</code>. The twin counts actions, so batching matters. The solved scored runs used 24–56 actions out of 150.</p>
+<h3>1.2 Navigation: pixels to stage from readbacks</h3>
+<p>Targets are picked in an image and converted to a stage move with <code>x = x0 − (u − 512)·px</code>, where <code>px = hfw/1024</code> and <code>hfw = 0.127 m / mag</code>. x0 and y0 come from the <em>readback</em> stage position, not the commanded one. Measured centring error was 1.3 px. Locate answers landed inside the 1.5–3 µm tolerances.</p>
+<p>Tag: <code>twin_fact</code>. Valency's registration results (<code>stage_coord.json</code>) cover image-to-image alignment, not this kind of stage calibration, so none is cited.</p>
+<h3>1.3 Probe size: survey with a big spot, answer with a small one</h3>
+<p><strong>What the twin showed.</strong> On particle-find, the same frame at the same focus was graded "target not sharp" at spot 6 and "correct" at spot 3. After that change, the agent surveys at spot 6 (signal) and takes the answer frame at spot 3, re-levelling brightness and contrast.</p>
+<p><strong>Literature.</strong></p>
+<ul class="points">
+<li>Joy &amp; Pawley (1992) list three limits on SEM resolution: the probe diameter, the beam–specimen interaction volume, and the Poisson statistics of the signal.</li>
+<li>A larger spot buys signal (fewer Poisson-limited pixels) and costs probe diameter. That is the trade we were forced into.</li>
+</ul>
+<p>Tag: <code>historic_confirm</code>.</p>
+<h3>1.4 Dwell and noise under a clock</h3>
+<p><strong>What the twin showed.</strong></p>
+<ul class="points">
+<li>Frames are noisy. Raising the gap-particle tile dwell from 3 µs to 10 µs was one of three changes that took detection from failing to reaching the target on 3 of 6 samples.</li>
+<li>Acquire takes about 1.8 s regardless of frame time, so the action count, not dwell, is the scarce resource.</li>
+</ul>
+<p><strong>Literature.</strong></p>
+<ul class="points">
+<li>Trampert et al. (2018) frame the same problem: under a fixed acquisition-time budget, shot noise (low SNR) has to be traded against acquisition time.</li>
+<li>The SNR review by Sim et al. (2025) covers noise sources and hardware/software ways to raise SNR.</li>
+<li>Both were already keepers in the first agent's ledger (cluster G).</li>
+</ul>
+<p>Tag: <code>historic_confirm</code> for the trade-off. The specific dwell values that work on this twin are <code>twin_fact</code>.</p>
+<h3>1.5 Focus metrics in noise</h3>
+<p><strong>What the twin showed.</strong></p>
+<ul class="points">
+<li>At high magnification on flat, noisy targets, the fast 256×192 focus ladders scored with 2-D gradient energy returned noise.</li>
+<li>A <em>profile</em> metric (average along the line direction, then 1-D derivative energy) gave clean focus curves on comb fingers at 3000–6000×.</li>
+<li>The last experiment (POSTSCRIPT, experiment E) scored a band-pass window on a single noisy frame per focus step. Its curves peaked only 1.2–1.5× above the floor, and it passed 1 of 8 live samples.</li>
+</ul>
+<p><strong>Literature.</strong></p>
+<ul class="points">
+<li>Rudnaya et al. (2010) compared autofocus functions on SEM through-focus series. Derivative- and Fourier-based functions were generally better than statistical or histogram ones, and one extra parameter could change quality dramatically.</li>
+<li>Oho et al. (2004) treat focusing in <em>extremely noisy</em> SEM conditions as its own problem, solved with a covariance metric from a special scan.</li>
+<li>Ishitani &amp; Sato (2006) found that random noise degrades measured resolution more for narrower edges (in pixels).</li>
+</ul>
+<p>So the failure mode is known: a derivative metric is the right family, but on single noisy frames, and worst on small targets, it needs averaging. Our profile metric averages along lines. That is consistent with the literature, not a new result.</p>
+<p>Tag: <code>historic_confirm</code> for noise sensitivity; <code>consistent_nuance</code> for the profile metric.</p>
+<h3>1.6 What "sharp" means to the grader</h3>
+<p><strong>What the twin showed.</strong> Particle-find focus offsets from the pipeline's focus, each with a dz = 0 control on the same sample (ADDENDUM, A):</p>
+<div class="table-wrap"><table class="notes">
+<thead>
+<tr class="header">
+<th>Magnification</th>
+<th>Passed</th>
+<th>Failed "not sharp"</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3933×</td>
+<td>+80 µm</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>4343×</td>
+<td>+40 µm</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>5325×</td>
+<td></td>
+<td>±200 µm</td>
+</tr>
+<tr class="even">
+<td>16 605×</td>
+<td></td>
+<td>±80 µm</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tolerance shrinks as magnification rises. Stig anywhere within ±0.03 passed (A4–A6).</p>
+<p><strong>Literature.</strong></p>
+<ul class="points">
+<li>The direction is standard geometric optics: SEM depth of field is set by the convergence angle and the size of the smallest blur you can see, which is about one pixel, and pixel size falls as 1/mag.</li>
+<li>Valency did not return a paper that states this scaling directly. The nearest hits were Boyde (2005), who treats the SEM's depth-of-field limit as the reason for through-focus stacks, and Ishitani et al. (2001), who show that aperture shape trades depth of focus against contrast.</li>
+<li>Blackburn &amp; Sasaki (2020) relate the particle diameter, SNR and beam width needed to resolve a particle. That supports the POSTSCRIPT hypothesis that the grader's tolerance tracks <em>target size</em> as well as magnification: the sub-µm gap particle may need focus within 5–25 µm, not 80–200 µm.</li>
+</ul>
+<p>Tag: <code>consistent_nuance</code> for the 1/mag direction. The grader's actual rule is <code>twin_fact</code> and only partly known: two magnifications bracketed, nothing on gap-particle passed.</p>
+<h3>1.7 Dose: contamination and charging</h3>
+<p><strong>Contamination.</strong> Repeated high-magnification scans left a dark footprint on the target.</p>
+<ul class="points">
+<li>Lau et al. (2009) and Knox (1976) describe electron-beam-induced carbon deposition as a long-known side effect, growing where the beam dwells.</li>
+<li>But on the twin, 15 extra frames on a particle at about 3400× and then a submit was still correct (A8). The footprint is real; at that dose it did not cost a verdict.</li>
+</ul>
+<p>Tag: <code>historic_confirm</code> for the footprint; the verdict impact was refuted at the tested dose (<code>twin_fact</code>).</p>
+<p><strong>Charging.</strong> On the metalens at 3–5 kV, frames showed horizontal scan-line streaks. At 5 kV the profile metric scored those frames 100–1000× higher than clean ones, so a focus step on that metric alone picks the artefact.</p>
+<ul class="points">
+<li>Cazaux (2004) reviews charging of insulators in SEM and its dependence on beam energy.</li>
+<li>Thong et al. (2002) and Suzuki &amp; Oho (2013) reduce charging artefacts by changing the scan pattern (vector scan, special raster), combined with low kV.</li>
+<li>Park et al. (2025) note the trade: fast scans avoid charging but are noisy, and slow scans charge.</li>
+</ul>
+<p>The twin reproduces this physics, and our metric did not account for it.</p>
+<p>Tag: <code>historic_confirm</code>.</p>
+<h3>1.8 Detector and kV: BSE sees below the surface</h3>
+<p>On the asic stepped window, 15 kV BSE showed fine <em>horizontal</em> wires in bands where 5 kV SE showed only mottled surface (ADDENDUM, B).</p>
+<ul class="points">
+<li>Piňos et al. (2017) measured BSE information depth directly against FIB sections of buried features, across beam energies of a few keV.</li>
+<li>Postek et al. (2001) discuss backscattered (low-loss) imaging for integrated-circuit metrology, against the charging and beam-interaction effects of SE signals.</li>
+<li>Higher-energy BSE reaching buried wiring is expected.</li>
+</ul>
+<p>Tag: <code>historic_confirm</code>. Which band is M3 or M4 was never confirmed by a verdict.</p>
+<h2>Part 2: what each defect took</h2>
+<p>Scored results come from the twin's <code>/v1/scores/me</code>. Practice counts are correct verdicts over submits, from <code>runs/ledger.jsonl</code>. <strong>Final: 3597.12, 4 of 9.</strong></p>
+<h3>patch-unetched: solved (943.48; 24 actions, 22.1 s server time)</h3>
+<p><strong>Pipeline.</strong></p>
+<ol type="1">
+<li>3 kV ETD at 100×; the lens is the largest bright disc.</li>
+<li>Look for a <strong>bright</strong> square inside the lens.</li>
+<li>Zoom so the square spans about 40 % of the field.</li>
+<li>Edge fit, seeded with the expected size, gives the side length.</li>
+</ol>
+<p><strong>What it took.</strong></p>
+<ul class="points">
+<li>Three wrong answers ("value out of tolerance") had measured the dark central Fresnel zone.</li>
+<li>Before that, a prior of 59.9 µm had measured the square <em>beside</em> the lens, which turned out to be the pillar test area.</li>
+<li>The verdicts settled the semantics: unetched = bright square inside the lens.</li>
+</ul>
+<p><strong>Literature.</strong> None needed: these were the twin's task semantics. Valency's metalens hits (Baracu et al. 2021) describe real metalenses as fields of sub-µm pillars, which is consistent with the side square being a pillar test area.</p>
+<h3>patch-etched: solved (843.97; 28 actions, 29.2 s)</h3>
+<p>Same pipeline as patch-unetched, looking for a <strong>dark</strong> square. The zone rings are also dark-banded at 1400×, so an unconstrained edge fit locks onto them. Seeding the fit with the expected size fixed it. Passed practice twice, then the scored run.</p>
+<h3>pad-crack: solved (913.9; 52 actions, 48.2 s)</h3>
+<p><strong>Pipeline.</strong></p>
+<ol type="1">
+<li>5 kV ETD at 100×; find the bond pads.</li>
+<li>Survey the pads at 500×, two per frame where they fit.</li>
+<li>Look for a thin dark line inside a pad mask.</li>
+<li>Zoom so the crack spans about a third of the field; focus at twice that magnification, then take the answer frame.</li>
+</ol>
+<p><strong>What it took.</strong> Exploration on a practice sample to learn what the crack looks like. After that, the first submit on each of two fresh samples was correct.</p>
+<p><strong>Literature.</strong> Valency's defect-inspection results (the systematic review by Dehaerne et al. 2024; their RL localisation work, 2023) are image-analysis methods on already-acquired SEM images. That review was already a keeper in the first agent's cluster H, noted there as "CV ≠ knobs": it does not prescribe how to run the column. A scripted pad survey is ordinary practice; there is nothing novel to claim. Tag: <code>consistent_nuance</code>.</p>
+<h3>particle-size: solved (895.77; 56 actions, 56.7 s)</h3>
+<p><strong>Pipeline.</strong></p>
+<ol type="1">
+<li>Two 100× frames at y = ±0.28 mm cover the whole stage; collect candidate particles.</li>
+<li>Visit the top candidates at mid magnification and keep the largest round one, capped at 50 µm.</li>
+<li>Focus and stig at twice the answer magnification; take the answer frame at spot 3.</li>
+<li>Diameter = the <strong>50 % fall-off of the rim's radial profile</strong> (<code>detect.radial_edge</code>).</li>
+</ol>
+<p><strong>What it took.</strong></p>
+<ul class="points">
+<li>Three edge definitions gave 10.56, 8.51 and 11.09 µm, all "value out of tolerance". The fourth, the 50 % fall-off, was correct.</li>
+<li>Two more failures on the way: a 79 µm device disc was picked as the particle (hence the 50 µm cap), and a defocused answer frame.</li>
+</ul>
+<p><strong>Literature.</strong></p>
+<ul class="points">
+<li>Salvat-Pujol &amp; Villarrubia (2019) note that conventional SEM width measurements assign the boundary with an <em>arbitrary</em> criterion, "e.g., a 50 % threshold crossing", and use simulation to estimate its error.</li>
+<li>Crouzier et al. (2019) make the same point for nanoparticle diameters: the boundary definition is the critical, uncertain step.</li>
+<li>Yañez et al. (2003) show that measured particle area changes with kV.</li>
+</ul>
+<p>So the grader's edge convention matches the field's conventional one, and our three wrong answers are the boundary-definition uncertainty those papers describe. Tag: <code>historic_confirm</code>.</p>
+<h3>particle-find: lost in scoring ("target not sharp", 0), later understood</h3>
+<p><strong>Pipeline.</strong> The particle-size pipeline; the answer is the silhouette centroid.</p>
+<p><strong>What happened.</strong></p>
+<ul class="points">
+<li>Practice passed twice. The scored run located the right particle but was graded "target not sharp".</li>
+<li>The postmortem blamed stig at its −0.03 bound. The addendum refuted that: stig within ±0.03 passed.</li>
+<li>The cause was our own autofocus. On 1 of 9 conclusive samples (A3), even dz = 0 at the pipeline's focus was "not sharp", which reproduces the scored failure.</li>
+<li>A wide single-frame ROI sweep was tried next (POSTSCRIPT, E). It passed 12 of 12 on the offline fake SEM and 1 of 8 on the twin.</li>
+</ul>
+<p><strong>Literature.</strong></p>
+<ul class="points">
+<li>The autofocus failure is the noise problem in 1.5 (Rudnaya et al.; Oho et al.).</li>
+<li>The fake-to-twin gap is a noise-model gap. Estimating SEM noise is a research topic of its own (Rahman et al. 2025, <em>EstimateNoiseSEM</em>), and a fake SEM with a cleaner focus curve will reward the wrong method.</li>
+</ul>
+<p>Tag: <code>historic_confirm</code> for the autofocus failure; <code>twin_fact</code> for the fake-to-twin gap.</p>
+<h3>gap-particle: never passed (0 of 40 practice submits)</h3>
+<p><strong>Pipeline.</strong></p>
+<ol type="1">
+<li>5 kV ETD at 100×; find the comb-drive regions by their horizontal stripe texture.</li>
+<li>Tile them at 2000×, with the dwell later raised to 10 µs.</li>
+<li>Detect a bright speck inside a gap: <code>detect.gap_line_peaks</code> averages across the gap's width and searches along its length; columns that repeat across tiles are rejected (finger tips line up).</li>
+<li>Focus beside the target, then answer at 4000–12 000×.</li>
+</ol>
+<p><strong>What it took and where it stopped.</strong></p>
+<ul class="points">
+<li>Detection reached the particle on 3 of 6, then 3 of 4, fresh samples.</li>
+<li>Every submit at the particle was "target not sharp":
+<ul class="points">
+<li>focus −100 to +200 µm from the finger tops at 4400×;</li>
+<li>12 000×;</li>
+<li>spot 1.</li>
+</ul></li>
+<li>That rules out simple defocus over the range the particle-find tolerances would suggest.</li>
+</ul>
+<p><strong>Literature, and two untested levers it points to.</strong></p>
+<ul class="points">
+<li><strong>Signal from a trench floor is weak.</strong> Sun et al. (2019) show by Monte Carlo that the BSE signal from inside a high-aspect-ratio hole falls <em>exponentially</em> with depth, and propose high-energy BSE for imaging the bottom. If the particle sits on the trench floor, a 5 kV ETD frame of it is signal-starved, so noisy, so hard to focus and possibly graded soft. Higher kV with BSE was never tried on this task.</li>
+<li><strong>Tolerance may scale with target size.</strong> Blackburn &amp; Sasaki (2020) tie the beam width needed to resolve a particle to its diameter. A sub-µm particle may need much tighter focus than a several-µm one, within about 5–25 µm. The probes stepped in 35–100 µm.</li>
+</ul>
+<p>Tag: <code>consistent_nuance</code>. These are hypotheses with literature behind them, not results.</p>
+<h3>track-crack and track-short: never passed (asic)</h3>
+<p><strong>Pipeline.</strong></p>
+<ol type="1">
+<li>15 kV BSE; find the stepped window at 100×.</li>
+<li>Tile up to 12 frames at 800×.</li>
+<li>Flag compact blobs that break the line pattern (residual against row and column medians).</li>
+<li>Refine at 2500× and 6000×.</li>
+</ol>
+<p>This was a generic fallback, because the task needs a defect <em>in a specific layer</em>: a break in an M4 wire, or a particle bridging two M3 wires. The scored verdicts were "not at the target".</p>
+<p><strong>What it took and where it stopped.</strong></p>
+<ul class="points">
+<li>The band layout differs between samples.</li>
+<li>15 kV BSE separates bands of vertical wires from bands of horizontal wires (1.8), which fits alternating routing layers.</li>
+<li>No verdict ever tied a band to M3 or M4.</li>
+</ul>
+<p><strong>Literature.</strong></p>
+<ul class="points">
+<li>BSE depth sensitivity (Piňos et al.; Postek et al.) supports using 15 kV BSE to see the layers.</li>
+<li>Valency's IC-imaging hits (<code>delayer.json</code>) are about physical delayering and segmenting metal lines, not about naming a layer from a top-down image.</li>
+</ul>
+<p>Tag: <code>historic_confirm</code> for the imaging choice; <code>literature_gap</code> for layer identification from a single top-down view. One verdict per band type is the only route we know.</p>
+<h3>cone-angle: never measured (prior only, "value out of tolerance")</h3>
+<p><strong>What it took.</strong></p>
+<ul class="points">
+<li>The pillars of the metalens test area were never resolved.</li>
+<li>The grid covered 1, 2 and 5 kV × ETD and BSE × tilt 0, 0.52 and 0.785 rad, all at 30 kx. Every frame was featureless or showed charging streaks.</li>
+<li>A prior of 0.1 rad was submitted so the task was not left blank.</li>
+</ul>
+<p><strong>Literature.</strong></p>
+<ul class="points">
+<li><strong>Not magnification-limited (if the twin's pillars resemble real ones).</strong> Baracu et al. (2021) report silicon metalens pillars about 230 nm wide at 835 nm pitch. At 30 kx a pixel is 0.127 m / 30 000 / 1024 ≈ 4 nm, so such a pillar would span about 55 px. The blocker was contrast, i.e. charging (1.7).</li>
+<li><strong>An angle without tilt.</strong> Lee et al. (2013) measure sidewall angle top-down, from the edge width in the image and the known feature height: the edge narrows as the sidewall steepens. The task's 0.6 µm pillar height would let that work without tilt, <em>once pillars are resolved</em>.</li>
+<li>Arat et al. (2019) extract step height from top-down SE images, another route that avoids tilt.</li>
+</ul>
+<p>Next untried levers: charge-reducing scans (Thong et al.; Suzuki &amp; Oho), ≤ 0.5 kV, line averaging.</p>
+<p>Tag: <code>consistent_nuance</code>. Measurement path known in the literature; imaging prerequisite unmet.</p>
+<h2>Summary: claims and their support</h2>
+<div class="table-wrap"><table class="notes">
+<thead>
+<tr class="header">
+<th>Claim</th>
+<th>Evidence on the twin</th>
+<th>Literature (via Valency)</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Small spot for the answer frame, big spot for survey</td>
+<td>spot 6 "not sharp", spot 3 correct, same frame</td>
+<td>Joy &amp; Pawley 1992</td>
+<td><code>historic_confirm</code></td>
+</tr>
+<tr class="even">
+<td>Dwell/SNR is a budgeted trade</td>
+<td>10 µs tiles enabled gap detection</td>
+<td>Trampert et al. 2018; Sim et al. 2025</td>
+<td><code>historic_confirm</code></td>
+</tr>
+<tr class="odd">
+<td>Single-frame gradient focus fails in noise; averaging helps</td>
+<td>ladders return noise; profile metric clean; E: 1 of 8</td>
+<td>Rudnaya et al. 2010; Oho et al. 2004; Ishitani &amp; Sato 2006</td>
+<td><code>historic_confirm</code></td>
+</tr>
+<tr class="even">
+<td>Focus tolerance shrinks with magnification</td>
+<td>+80 µm passes at 3.9 kx; ±80 µm fails at 16.6 kx</td>
+<td>Boyde 2005; Ishitani et al. 2001 (indirect)</td>
+<td><code>consistent_nuance</code></td>
+</tr>
+<tr class="odd">
+<td>Tolerance may scale with target size</td>
+<td>gap particle never sharp</td>
+<td>Blackburn &amp; Sasaki 2020</td>
+<td><code>consistent_nuance</code> (hypothesis)</td>
+</tr>
+<tr class="even">
+<td>Beam leaves a contamination footprint</td>
+<td>dark footprint seen; 15 frames did not change verdict</td>
+<td>Lau et al. 2009; Knox 1976</td>
+<td><code>historic_confirm</code> / refuted for verdicts</td>
+</tr>
+<tr class="odd">
+<td>Metalens charges; streaks fool focus metrics</td>
+<td>3–5 kV streaks; metric ×100–1000</td>
+<td>Cazaux 2004; Thong et al. 2002; Suzuki &amp; Oho 2013; Park et al. 2025</td>
+<td><code>historic_confirm</code></td>
+</tr>
+<tr class="even">
+<td>15 kV BSE shows buried wiring</td>
+<td>horizontal wires visible only in BSE</td>
+<td>Piňos et al. 2017; Postek et al. 2001</td>
+<td><code>historic_confirm</code></td>
+</tr>
+<tr class="odd">
+<td>50 % threshold is the boundary convention</td>
+<td>3 other definitions out of tolerance; 50 % correct</td>
+<td>Salvat-Pujol &amp; Villarrubia 2019; Crouzier et al. 2019</td>
+<td><code>historic_confirm</code></td>
+</tr>
+<tr class="even">
+<td>Trench-floor particle is signal-starved</td>
+<td>not tested</td>
+<td>Sun et al. 2019</td>
+<td><code>consistent_nuance</code> (hypothesis)</td>
+</tr>
+<tr class="odd">
+<td>Sidewall angle from top-down edge width</td>
+<td>not tested (pillars unresolved)</td>
+<td>Lee et al. 2013; Arat et al. 2019</td>
+<td><code>consistent_nuance</code> (path)</td>
+</tr>
+<tr class="even">
+<td>A quantified agent on this twin's nine tasks is published</td>
+<td>—</td>
+<td>not found; nearest are AutoRASOR (Zhang et al. 2026), RL localisation (Dehaerne et al. 2023), DL autofocus (Lee et al. 2021)</td>
+<td><code>literature_gap</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Non-claims.</strong></p>
+<ul class="points">
+<li>Nothing here is a discovery about SEM physics. Where the twin agreed with the literature, the twin reproduces known behaviour.</li>
+<li>The grader's rules (sharpness, edge convention, the meaning of M3/M4) are learned from verdicts, and only as far as the verdicts go.</li>
+</ul>
+<h2>References</h2>
+<p>All retrieved through Valency on 2026-12-18; the file in <code>docs/valency/raw/</code> that holds each one is in brackets.</p>
+<ul class="points">
+<li>Arat, K. T. et al. (2019). Estimating step heights from top-down SEM images. doi:10.1017/S143192761900062X [sidewall_tilt]</li>
+<li>Baracu, A. M. et al. (2021). Silicon metalens fabrication from electron beam to UV-nanoimprint lithography. doi:10.3390/nano11092329 [fresnel]</li>
+<li>Blackburn, A. M. &amp; Sasaki, T. (2020). Particle diameter, signal-to-noise ratio and beam requirements for extended Rayleigh resolution measurements in the SEM. doi:10.1093/jmicro/dfaa018 [dof_mag]</li>
+<li>Boyde, A. (2005). Improved depth of field in the scanning electron microscope derived from through-focus image stacks. PMID 15612201 [dof_conv]</li>
+<li>Cazaux, J. (2004). Charging in scanning electron microscopy "from inside and outside". PMID 15473270 [charging]</li>
+<li>Crouzier, L. et al. (2019). A new method for measuring nanoparticle diameter from a set of SEM images using a remarkable point. doi:10.1016/j.ultramic.2019.112847 [particle_size_sem]</li>
+<li>Dehaerne, E. et al. (2023). Benchmarking feature extractors for reinforcement learning-based semiconductor defect localization. arXiv:2311.11145 [autonomous_sem]</li>
+<li>Dehaerne, E. et al. (2024). SEM-based automatic defect inspection for semiconductor manufacturing: a systematic review. arXiv:2409.06833, doi:10.1117/1.JMM.24.2.020901 [autonomous_sem]</li>
+<li>Ishitani, T. et al. (2001). Beam characteristics for various sizes of annular aperture on scanning electron microscope. PMID 11463194 [dof_conv]</li>
+<li>Ishitani, T. &amp; Sato, M. (2006). Influence of a combination of random noise and pattern-edge width (in pixels) on contrast-to-gradient image resolution in SEM. PMID 17172265 [fe_resolution_nm]</li>
+<li>Joy, D. C. &amp; Pawley, J. B. (1992). High-resolution scanning electron microscopy. PMID 1481281 [spot_res]</li>
+<li>Knox, W. A. (1976). Contamination formed around a very narrow electron beam. PMID 1028185 [contamination]</li>
+<li>Lau, D. et al. (2009). Electron-beam-induced carbon contamination on silicon. doi:10.1017/S1431927609991206 [contamination]</li>
+<li>Lee, S. et al. (2013). A technique for the non-destructive EUV mask sidewall angle measurement using SEM. PMID 24266186 [sidewall_tilt]</li>
+<li>Lee, W. et al. (2021). Robust autofocusing for SEM based on a dual deep learning network. doi:10.1038/s41598-021-00412-5 [autonomous_sem]</li>
+<li>Oho, E. et al. (2004). Metrics for focusing in extremely noisy scanning electron microscopy condition. PMID 15283247 [af_noise]</li>
+<li>Park, H. et al. (2025). Deep learning denoising enables rapid SEM imaging under charging conditions. doi:10.1038/s41598-025-33273-3 [sim2real]</li>
+<li>Piňos, J. et al. (2017). About the information depth of backscattered electron imaging. doi:10.1111/jmi.12542 [bse_subsurface]</li>
+<li>Postek, M. T. et al. (2001). Application of the low-loss SEM image to integrated circuit technology. Part 1. PMID 11587322 [bse_subsurface]</li>
+<li>Rahman et al. (2025). EstimateNoiseSEM: deep learning based noise estimation of SEM images. doi:10.1016/j.ultramic.2025.114192 [sim2real]</li>
+<li>Rudnaya, M. E. et al. (2010). Evaluating sharpness functions for automated scanning electron microscopy. doi:10.1111/j.1365-2818.2010.03383.x [af_noise]</li>
+<li>Salvat-Pujol, F. &amp; Villarrubia, J. S. (2019). Conventional vs. model-based measurement of patterned line widths from SEM profiles. doi:10.1016/j.ultramic.2019.112819 [edge_threshold]</li>
+<li>Sim, K. S. et al. (2025). Signal-to-noise ratio in scanning electron microscopy: a comprehensive review. arXiv:2510.07886 [dwell_snr]</li>
+<li>Sun, W. et al. (2019). Depth-correlated backscattered electron signal intensity for 3D-profile measurement of high aspect ratio holes. doi:10.1093/jmicro/dfz026 [trench]</li>
+<li>Suzuki, K. &amp; Oho, E. (2013). Special raster scanning for reduction of charging effects in SEM. doi:10.1002/sca.21112 [charging]</li>
+<li>Thong, J. T. et al. (2002). Reduction of charging effects using vector scanning in the SEM. PMID 11770935 [charging]</li>
+<li>Trampert, P. et al. (2018). How should a fixed budget of dwell time be spent in SEM to optimize image quality? arXiv:1801.04085 [dwell_snr]</li>
+<li>Yañez, M. J. et al. (2003). Changes in particle area measurements due to SEM accelerating voltage and magnification. PMID 12845573 [particle_size_sem]</li>
+<li>Zhang, K. et al. (2026). AutoRASOR: autonomous rapid scanning electron microscope operator. arXiv:2609.22411 [autonomous_sem]</li>
+</ul>
+    <ul class="links">
+      <li><a href="https://github.com/course-to-fine/sem-defect-hunt-claude/blob/main/docs/INSTRUMENT_WRITEUP.md">Source of this page</a></li>
+      <li><a href="https://github.com/course-to-fine/sem-defect-hunt-claude/tree/main/docs/valency/raw">Valency search responses</a></li>
+      <li><a href="writeup.html">Project writeup</a></li>
+      <li><a href="./">Team page</a></li>
+    </ul>
+  </main>
+</body>
+</html>
