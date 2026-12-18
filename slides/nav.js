@@ -1,6 +1,6 @@
 // Arrow keys, space and PageUp/PageDown step through the deck. No visible controls.
 (function () {
-  var deck = ["open.html", "problem.html", "approach.html", "results.html", "postmortem.html", "close.html"];
+  var deck = ["open.html", "problem.html", "approach.html", "run.html", "results.html", "postmortem.html", "close.html"];
   var here = location.pathname.split("/").pop() || "open.html";
   var i = deck.indexOf(here);
   if (i < 0) return;

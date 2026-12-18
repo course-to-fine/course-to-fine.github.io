@@ -1,24 +1,27 @@
 # Video script: Course to Fine (≤ 2:00)
 
-The narration is about 265 words: about 1:54 at a relaxed 140 words a minute, which leaves room for pauses. The deck is six slides: open `slides/open.html` full-screen at 1920×1080 and press → or space to advance (← goes back). Never show `.env`, an API key, or a terminal that prints one.
+The narration is about 257 words: about 1:50 at 140 words a minute. The deck is seven slides: open `slides/open.html` full-screen at 1920×1080 and press → or space to advance (← goes back). Never show `.env`, an API key, or a terminal that prints one.
 
 | Time | On screen | Narration | Words |
 |---|---|---|---|
 | 0:00–0:12 | **Title card** (`slides/open.html`) | Hi, I'm Brent Thorne, a graduate student in UC Berkeley's Molecular Science and Software Engineering program, now working with Raymond Esquerra and the RoboCam group at San Francisco State. This is Course to Fine. | 34 |
-| 0:12–0:28 | **Problem** (`slides/problem.html`) | Our challenge was the Universal SEM Defect Hunt. An agent drives a virtual scanning electron microscope that starts misaligned, somewhere unknown on a chip. It has nine tasks: find or measure a defect, with one scored attempt each. | 38 |
-| 0:28–0:55 | **First 48 hours** (`slides/approach.html`) | We spent the first 48 hours on the instrument, not the leaderboard. We mapped every control, studied image quality, and hardened the network interface so every stage move is read back and every write is traced. The code became a set of validation tests and confirmations. We turned those into a directed campaign, gated from sandbox to practice to freeze to scored. | 62 |
-| 0:55–1:15 | **Results** (`slides/results.html`) | The result: four of nine correct, for 3597.12 points. Each solved run took 24 to 56 actions. What worked was treating every practice verdict as ground truth. A wrong diameter, or a "not sharp", told us exactly what to change next. | 41 |
+| 0:12–0:24 | **Problem** (`slides/problem.html`) | Our challenge was the Universal SEM Defect Hunt. An agent drives a virtual electron microscope that starts misaligned, somewhere unknown on a chip, through nine defect tasks with one scored attempt each. | 32 |
+| 0:24–0:40 | **First 48 hours** (`slides/approach.html`) | We spent the first 48 hours on the instrument: mapping every control, studying image quality, and hardening the interface. That became validation tests, and a gated campaign from sandbox to practice to scored. | 33 |
+| 0:40–1:03 | **One scored run** (`slides/run.html`, plays itself, 21 s) | Here is one scored run, coarse to fine. The agent fixes contrast and focus at a hundred times, surveys two tiles for candidates, and rejects the comb at mid magnification. Then it focuses and corrects stigmation at seven thousand times, and measures the rim. Correct, in fifty-six actions. | 48 |
+| 1:03–1:15 | **Results** (`slides/results.html`) | Overall: four of nine correct, for thirty-five ninety-seven point one two. What worked was treating every practice verdict as ground truth. | 21 |
 | 1:15–1:35 | **Postmortem** (`slides/postmortem.html`) | Then the postmortem. We had operator-in-the-loop gates, built to proceed when unanswered. During a team call on Teams, nobody answered, and the agent started its scored runs 68 minutes early. Our gates set deadlines, never start times. | 37 |
 | 1:35–2:00 | **End card** (`slides/close.html`) | Next time, every irreversible step gets a clock and a human. Thank you to my professors, Teresa Head-Gordon in Chemistry at Berkeley, and John Brewer in Astrophysics and Raymond Esquerra in Chemistry at San Francisco State. Thanks also to our sponsors, Anthropic, Valency, INL and Bracara, and every MLM3 sponsor and organizer. | 52 |
 
 ## Shot list
 - [ ] 1 Title card: `slides/open.html`, about 12 s
-- [ ] 2 Problem: `slides/problem.html`, about 16 s
-- [ ] 3 First 48 hours: `slides/approach.html`, about 27 s
-- [ ] 4 Results: `slides/results.html`, about 20 s
-- [ ] 5 Postmortem: `slides/postmortem.html`, about 20 s
-- [ ] 6 End card: `slides/close.html`, about 25 s
-- [ ] Optional cutaways: the research docs scrolling, or `uv run pytest -q` running green in `sem-defect-hunt-claude` (no secrets on screen)
+- [ ] 2 Problem: `slides/problem.html`, about 12 s
+- [ ] 3 First 48 hours: `slides/approach.html`, about 16 s
+- [ ] 4 One scored run: `slides/run.html`, about 23 s. It starts playing when the slide opens (7 steps, 3 s each) and holds on the answer; press R to replay. Start the narration as the slide appears.
+- [ ] 5 Results: `slides/results.html`, about 12 s
+- [ ] 6 Postmortem: `slides/postmortem.html`, about 20 s
+- [ ] 7 End card: `slides/close.html`, about 25 s
+
+The demo frames are the real frames from the scored particle-diameter run (`sem-defect-hunt-claude/runs/scored/particle-size/20261217T150321/`). Action counts come from that run's trace. `slides/run.html#step=N` shows a single step as a still.
 
 ## Before recording
 - [ ] Make the code repo public, or change the Code link on the end card and the writeup.
