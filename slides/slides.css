@@ -1,0 +1,119 @@
+/* Video bookend slides: a fixed 16:9 stage that fills the viewport. Record at 1920x1080. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #0c0b09;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100vw, 177.78vh);
+  height: min(56.25vw, 100vh);
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  color: #f3efe6;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  /* 1 unit = 1% of stage width */
+  font-size: calc(min(100vw, 177.78vh) / 100);
+}
+
+.stage .bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.stage .scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(12, 11, 9, 0.96) 0%,
+    rgba(12, 11, 9, 0.88) 45%,
+    rgba(12, 11, 9, 0.35) 100%
+  );
+}
+
+.copy {
+  position: absolute;
+  left: 6em;
+  right: 6em;
+  bottom: 6em;
+}
+
+.kicker {
+  margin: 0 0 1.4em;
+  color: #cfc6b8;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 1.5em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 0.25em;
+  font-size: 7.5em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.sub {
+  margin: 0 0 2em;
+  font-size: 2.6em;
+  line-height: 1.25;
+}
+
+.who {
+  margin: 0;
+  color: #cfc6b8;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 1.7em;
+  line-height: 1.45;
+}
+
+.who strong {
+  color: #f3efe6;
+  font-weight: 600;
+}
+
+.score {
+  margin: 0 0 0.1em;
+  font-size: 9em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.links {
+  margin: 0 0 2em;
+  padding: 0;
+  list-style: none;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 2em;
+  line-height: 1.6;
+}
+
+.links span {
+  display: inline-block;
+  width: 6em;
+  color: #cfc6b8;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

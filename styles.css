@@ -229,3 +229,117 @@ th:last-child {
     grid-template-columns: 1fr;
   }
 }
+
+/* Writeup page */
+
+.writeup main {
+  padding-top: 2.5rem;
+}
+
+.crumb {
+  margin-bottom: 1.5rem;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 0.9rem;
+}
+
+.points li {
+  padding-left: 1rem;
+  border-left: 2px solid var(--rule);
+}
+
+tr.total th,
+tr.total td {
+  font-weight: 600;
+  border-bottom: none;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+@media (max-width: 720px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0.55in;
+  }
+
+  .links li {
+    display: inline;
+    margin-right: 1rem;
+  }
+
+  :root {
+    --bg: #fff;
+    --ink: #000;
+    --muted: #444;
+    --rule: #bbb;
+    --link: #000;
+  }
+
+  body {
+    font-size: 9.5pt;
+    line-height: 1.35;
+  }
+
+  .writeup main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .crumb {
+    display: none;
+  }
+
+  h1 {
+    font-size: 18pt;
+    margin-bottom: 0.4rem;
+  }
+
+  .lede {
+    font-size: 11pt;
+  }
+
+  h2 {
+    margin: 0.8rem 0 0.3rem;
+    padding-top: 0.5rem;
+  }
+
+  p,
+  .table-wrap {
+    margin-bottom: 0.4rem;
+  }
+
+  li + li {
+    margin-top: 0.15rem;
+  }
+
+  table {
+    font-size: 8.5pt;
+  }
+
+  th,
+  td {
+    padding: 0.1rem 0.5rem 0.1rem 0;
+  }
+
+  .pair {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pair figure {
+    margin-bottom: 0.3rem;
+  }
+
+  figure,
+  tr {
+    break-inside: avoid;
+  }
+}
