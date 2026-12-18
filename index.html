@@ -61,69 +61,29 @@
       <li><a href="https://virtual-sem.bracara-photonics.com/">Educational simulator</a></li>
     </ul>
 
-    <h2>Scored record</h2>
-    <p>On 17 December the twin graded one scored attempt on each of the nine tasks. Four were correct. The team total is 3597.12. Each score is the value the twin returned. A missed task scores zero, and that attempt cannot be retaken.</p>
+    <h2>Scored attempts: analysis</h2>
+    <p>On 17 December the twin graded one scored attempt on each of the nine tasks. We read each verdict as data about the process: which steps held, and which step failed and why. The diagnoses below come from the run traces and from practice probes afterwards.</p>
     <div class="table-wrap">
-      <table>
-        <caption>Scored results, Universal SEM Defect Hunt, 17 December 2026.</caption>
+      <table class="analysis">
+        <caption>Scored attempts, 17 December 2026: the twin's verdict on each task, and what it tells us. Points are on the <a href="https://virtual-sem-hackathon.bracara-photonics.com/leaderboard?competition=sem-defect-hunt">leaderboard</a>.</caption>
         <thead>
-          <tr>
-            <th scope="col">Task</th>
-            <th scope="col">Result</th>
-            <th scope="col">Score</th>
-          </tr>
+          <tr><th scope="col">Task</th><th scope="col">Twin verdict</th><th scope="col">Analysis</th></tr>
         </thead>
         <tbody>
-          <tr>
-            <th scope="row">Unetched film</th>
-            <td>Correct</td>
-            <td>943.48</td>
-          </tr>
-          <tr>
-            <th scope="row">Pad crack</th>
-            <td>Correct</td>
-            <td>913.9</td>
-          </tr>
-          <tr>
-            <th scope="row">Particle diameter</th>
-            <td>Correct</td>
-            <td>895.77</td>
-          </tr>
-          <tr>
-            <th scope="row">Etched patch</th>
-            <td>Correct</td>
-            <td>843.97</td>
-          </tr>
-          <tr>
-            <th scope="row">Loose particle</th>
-            <td>Target not sharp</td>
-            <td>0</td>
-          </tr>
-          <tr>
-            <th scope="row">Gap particle</th>
-            <td>Not at the target</td>
-            <td>0</td>
-          </tr>
-          <tr>
-            <th scope="row">Track crack</th>
-            <td>Not at the target</td>
-            <td>0</td>
-          </tr>
-          <tr>
-            <th scope="row">Track short</th>
-            <td>Not at the target</td>
-            <td>0</td>
-          </tr>
-          <tr>
-            <th scope="row">Cone angle</th>
-            <td>Value out of tolerance</td>
-            <td>0</td>
-          </tr>
+          <tr><th scope="row">Unetched film patch</th><td>Correct</td><td>A bright square inside the lens. Three earlier answers had measured the lens's dark central zone instead.</td></tr>
+          <tr><th scope="row">Pad crack</th><td>Correct</td><td>A thin dark line inside a bond pad, found by a 500× pad survey.</td></tr>
+          <tr><th scope="row">Particle diameter</th><td>Correct</td><td>The rim's 50% fall-off, after three other diameter definitions came back out of tolerance.</td></tr>
+          <tr><th scope="row">Etched patch</th><td>Correct</td><td>A dark square inside the lens, measured by an edge fit seeded with the expected size.</td></tr>
+          <tr><th scope="row">Loose particle</th><td>Target not sharp</td><td>Located correctly; our own autofocus chose a bad focus. Later probes reproduced this on 1 of 9 samples and ruled out the stigmation limit.</td></tr>
+          <tr><th scope="row">Gap particle</th><td>Not at the target</td><td>The detector found no particle, so a partial estimate went in. Later probes reached the particle on 3 of 4 samples, but no focus, magnification or spot made it sharp.</td></tr>
+          <tr><th scope="row">Track crack</th><td>Not at the target</td><td>The ASIC layers (M3/M4) were never identified. 15 kV backscatter later showed the buried wiring that 5 kV hid.</td></tr>
+          <tr><th scope="row">Track short</th><td>Not at the target</td><td>Same cause as track crack: a generic fallback, never checked against the twin.</td></tr>
+          <tr><th scope="row">Cone angle</th><td>Value out of tolerance</td><td>The pillars were never resolved (1–5 kV, both detectors, 0–45° tilt), so only a prior was submitted.</td></tr>
         </tbody>
       </table>
     </div>
-    <p>The four correct runs used 24–56 actions and 22–57 seconds of instrument time. The loose-particle task was correct twice in practice and missed the scored run because the answer frame was not sharp enough. Gap particle, both track tasks, and cone angle had no practice pass before the scored attempt.</p>
     <ul>
+      <li><a href="writeup.html">Project writeup: approach, lessons, and postmortem</a></li>
       <li><a href="https://virtual-sem-hackathon.bracara-photonics.com/leaderboard?competition=sem-defect-hunt">Leaderboard</a></li>
     </ul>
 

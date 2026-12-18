@@ -25,24 +25,23 @@
     <p>We used the Valency MCP to search the literature and kept a <a href="https://github.com/course-to-fine/sem-defect-hunt-agent/blob/main/docs/research/valency-literature.md">claim ledger</a> that tags each design choice against published work, such as data-driven autofocus and stigmation for SEM, frame averaging, and dose-limited exploration. Three decision cards came out of it, on denoising, signal-to-noise controls, and voltage and detector. They set the agent's structure: correct focus and stigmation before the hunt, and use different settings for fast survey frames and the answer frame. The literature gave the structure; the exact values, such as spot 6 for the survey and spot 3 for the answer, came from the twin's practice verdicts.</p>
     <p>The software grew into a collection of refined validation tests and confirmations: checks that pixel-to-stage conversion lands within 1.3 pixels, that focus ladders converge, and that each task finds its target on fresh samples. We turned that into a directed campaign with gates: sandbox, then practice, then code freeze, then scored. A task advanced only when the twin graded it correct in practice, twice, on fresh samples.</p>
 
-    <h2>Results: the record</h2>
+    <h2>Results: what each verdict tells us</h2>
     <div class="table-wrap">
-      <table>
-        <caption>Scored results, 17 December 2026. Every score is the value the twin returned.</caption>
+      <table class="analysis">
+        <caption>Scored attempts, 17 December 2026: the twin's verdict on each task, and what it tells us. Points are on the <a href="https://virtual-sem-hackathon.bracara-photonics.com/leaderboard?competition=sem-defect-hunt">leaderboard</a>.</caption>
         <thead>
-          <tr><th scope="col">Task</th><th scope="col">Twin verdict</th><th scope="col">Actions</th><th scope="col">Score</th></tr>
+          <tr><th scope="col">Task</th><th scope="col">Twin verdict</th><th scope="col">Analysis</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Unetched film patch</th><td>Correct</td><td>24</td><td>943.48</td></tr>
-          <tr><th scope="row">Pad crack</th><td>Correct</td><td>52</td><td>913.9</td></tr>
-          <tr><th scope="row">Particle diameter</th><td>Correct</td><td>56</td><td>895.77</td></tr>
-          <tr><th scope="row">Etched patch</th><td>Correct</td><td>28</td><td>843.97</td></tr>
-          <tr><th scope="row">Loose particle</th><td>Target not sharp</td><td>56</td><td>0</td></tr>
-          <tr><th scope="row">Gap particle</th><td>Not at the target</td><td>28</td><td>0</td></tr>
-          <tr><th scope="row">Track crack</th><td>Not at the target</td><td>56</td><td>0</td></tr>
-          <tr><th scope="row">Track short</th><td>Not at the target</td><td>56</td><td>0</td></tr>
-          <tr><th scope="row">Cone angle</th><td>Value out of tolerance</td><td>0</td><td>0</td></tr>
-          <tr class="total"><th scope="row">Total</th><td>4 of 9 correct</td><td></td><td>3597.12</td></tr>
+          <tr><th scope="row">Unetched film patch</th><td>Correct</td><td>A bright square inside the lens. Three earlier answers had measured the lens's dark central zone instead.</td></tr>
+          <tr><th scope="row">Pad crack</th><td>Correct</td><td>A thin dark line inside a bond pad, found by a 500× pad survey.</td></tr>
+          <tr><th scope="row">Particle diameter</th><td>Correct</td><td>The rim's 50% fall-off, after three other diameter definitions came back out of tolerance.</td></tr>
+          <tr><th scope="row">Etched patch</th><td>Correct</td><td>A dark square inside the lens, measured by an edge fit seeded with the expected size.</td></tr>
+          <tr><th scope="row">Loose particle</th><td>Target not sharp</td><td>Located correctly; our own autofocus chose a bad focus. Later probes reproduced this on 1 of 9 samples and ruled out the stigmation limit.</td></tr>
+          <tr><th scope="row">Gap particle</th><td>Not at the target</td><td>The detector found no particle, so a partial estimate went in. Later probes reached the particle on 3 of 4 samples, but no focus, magnification or spot made it sharp.</td></tr>
+          <tr><th scope="row">Track crack</th><td>Not at the target</td><td>The ASIC layers (M3/M4) were never identified. 15 kV backscatter later showed the buried wiring that 5 kV hid.</td></tr>
+          <tr><th scope="row">Track short</th><td>Not at the target</td><td>Same cause as track crack: a generic fallback, never checked against the twin.</td></tr>
+          <tr><th scope="row">Cone angle</th><td>Value out of tolerance</td><td>The pillars were never resolved (1–5 kV, both detectors, 0–45° tilt), so only a prior was submitted.</td></tr>
         </tbody>
       </table>
     </div>
@@ -51,7 +50,6 @@
       <li><strong>Practice verdicts as ground truth.</strong> Each wrong answer narrowed the hypothesis. Three particle diameters came back out of tolerance; the next, the 50% fall-off of the rim profile, was correct.</li>
       <li><strong>Probe size decides "not sharp".</strong> The same frame failed at spot 6 and passed at spot 3. Tasks survey at spot 6 for signal and answer at spot 3.</li>
       <li><strong>Small, scripted runs.</strong> The four solved runs used 24–56 actions and 22–57 s of instrument time, so the time-decayed scores stayed at 844–943.</li>
-      <li><strong>Settling what the specimen means.</strong> Verdicts showed the etched patch is a dark square inside the lens and the unetched patch a bright one; the square beside it is a test area.</li>
     </ul>
 
     <div class="pair">
