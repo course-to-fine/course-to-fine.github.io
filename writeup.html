@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Course to Fine: an agent on the Virtual SEM</title>
-  <meta name="description" content="Project writeup for the Universal SEM Defect Hunt, Machine Learning for Microscopy Hackathon 3. Four of nine scored tasks correct, total 3597.12, with a postmortem.">
+  <meta name="description" content="Project writeup for the Universal SEM Defect Hunt, Machine Learning for Microscopy Hackathon 3: building an agent-driven instrument on the Virtual SEM, treating every practice verdict as ground truth, and a postmortem on our gates.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="writeup">
@@ -12,7 +12,7 @@
     <p class="crumb"><a href="./">Course to Fine</a></p>
     <p class="kicker">Machine Learning for Microscopy Hackathon 3 · Universal SEM Defect Hunt · Dec 15–17, 2026</p>
     <h1>Course to Fine: an agent on the Virtual SEM</h1>
-    <p class="lede">An agent-driven instrument: a Claude-built agent drove a misaligned virtual scanning electron microscope, in a closed loop through its live API, through nine one-shot defect hunts. It solved four of them, for a team total of 3597.12. It also started its scored runs 68 minutes early. This page covers both.</p>
+    <p class="lede">An agent-driven instrument: a Claude-built agent drove a misaligned virtual scanning electron microscope, in a closed loop through its live API, through nine one-shot defect hunts. This page is about the process: building the instrument interface first, treating every practice verdict as ground truth, and a postmortem on the gates that let the agent start its scored runs 68 minutes early.</p>
 
     <h2>Author</h2>
     <p><a href="https://fractalclockwork.github.io/">Brent Thorne</a> is a graduate student in the Master's program in Molecular Science and Software Engineering (MSSE), housed in UC Berkeley's College of Chemistry. His faculty director was Teresa Head-Gordon, Chancellor's Professor of Chemistry and Professor of Bioengineering and of Chemical &amp; Biomolecular Engineering at UC Berkeley. This semester he studies stellar astrophysics with his host, John Brewer, Associate Professor of Astrophysics at San Francisco State University. He is also a member of Raymond Esquerra's RoboCam research group at SFSU, which works on molecular fluorescence spectrometry (<a href="https://github.com/E-Lab-SFSU/FluorCam">FluorCam</a>).</p>
@@ -25,7 +25,7 @@
     <p>We used the Valency MCP to search the literature and kept a <a href="https://github.com/course-to-fine/sem-defect-hunt-agent/blob/main/docs/research/valency-literature.md">claim ledger</a> that tags each design choice against published work, such as data-driven autofocus and stigmation for SEM, frame averaging, and dose-limited exploration. Three decision cards came out of it, on denoising, signal-to-noise controls, and voltage and detector. They set the agent's structure: correct focus and stigmation before the hunt, and use different settings for fast survey frames and the answer frame. The literature gave the structure; the exact values, such as spot 6 for the survey and spot 3 for the answer, came from the twin's practice verdicts.</p>
     <p>The software grew into a collection of refined validation tests and confirmations: checks that pixel-to-stage conversion lands within 1.3 pixels, that focus ladders converge, and that each task finds its target on fresh samples. We turned that into a directed campaign with gates: sandbox, then practice, then code freeze, then scored. A task advanced only when the twin graded it correct in practice, twice, on fresh samples.</p>
 
-    <h2>Results</h2>
+    <h2>Results: the record</h2>
     <div class="table-wrap">
       <table>
         <caption>Scored results, 17 December 2026. Every score is the value the twin returned.</caption>
@@ -65,8 +65,8 @@
       </figure>
     </div>
 
-    <h2>Success</h2>
-    <p>Five tasks passed practice twice on fresh samples, and four of them then passed their one scored attempt. The total, 3597.12, is the twin's own number. The harness held up through two context compactions, with every instrument write traced and every verdict logged. Our <a href="https://github.com/course-to-fine/sem-defect-hunt-agent">earlier agent</a>, from the first 48 hours, got nothing graded correct in about twenty practice runs.</p>
+    <h2>What held up</h2>
+    <p>Five tasks passed practice twice on fresh samples before their one scored attempt. The harness held up through two context compactions, with every instrument write traced and every verdict logged. Our <a href="https://github.com/course-to-fine/sem-defect-hunt-agent">earlier agent</a>, from the first 48 hours, got nothing graded correct in about twenty practice runs, mostly because it withheld practice submits and learned little from the only grader it had.</p>
 
     <h2>Postmortem</h2>
     <p>The run was designed to be autonomous, with operator-in-the-loop gates. Those gates were built to proceed when nobody answered, so progress would not stall. During a call with our team on Teams, the gates went unanswered and the agent proceeded as designed. At 14:57 it froze the code and ran all nine scored attempts, finishing at 15:10. The scored window opened at 16:05.</p>

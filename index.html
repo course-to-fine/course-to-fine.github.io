@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Course to Fine</title>
-  <meta name="description" content="Course to Fine team page for the Machine Learning for Microscopy Hackathon 3. Four of nine Universal SEM Defect Hunt tasks scored correct, team total 3597.12.">
+  <meta name="description" content="Course to Fine team page for the Machine Learning for Microscopy Hackathon 3: an agent-driven instrument on the Virtual SEM, built instrument-first and taught by the twin's practice verdicts.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,11 +14,18 @@
       <div class="hero-copy">
         <p class="kicker">Machine Learning for Microscopy Hackathon 3</p>
         <h1>Course to Fine</h1>
-        <p class="lede">Team page for the Universal SEM Defect Hunt, Dec 15–17, 2026. Four of nine scored tasks are correct.</p>
+        <p class="lede">Team page for the Universal SEM Defect Hunt, Dec 15–17, 2026: an agent-driven instrument, built instrument-first and taught by the twin's own verdicts.</p>
       </div>
     </div>
   </header>
   <main>
+    <h2>Our process</h2>
+    <p>We spent the first 48 hours on the instrument, not the leaderboard: mapping every control, studying image quality, and hardening the interface so every stage move is read back and every write is traced. Then we treated every practice verdict from the twin as ground truth. A task could move on to its one scored attempt only after it was graded correct twice, on fresh samples. The postmortem covers the one gate that failed.</p>
+    <ul>
+      <li><a href="writeup.html">Project writeup: approach, lessons, and postmortem</a></li>
+      <li><a href="slides/open.html">Video slides</a>, including <a href="slides/run.html">one scored run, step by step</a></li>
+    </ul>
+
     <h2>First survey</h2>
     <p>Sandbox survey of one MEMS die on the educational Virtual SEM. Yellow marks are provisional bead candidates. This is not a scored attempt.</p>
     <figure class="survey-shot">
@@ -40,7 +47,21 @@
       </figure>
     </div>
 
-    <h2>Leaderboard</h2>
+
+    <h2>Problem</h2>
+    <p>One agent controls a virtual scanning electron microscope that starts misaligned, at an unknown place on the sample. It has to find or measure a defect: particles, cracks, broken connections, or fabrication defects.</p>
+    <p>There are four specimen types and nine tasks. Practice comes first. Scoring is one attempt per task, judged on accuracy and speed.</p>
+
+    <h2>Instrument</h2>
+    <p>The instrument is the Virtual SEM from INL and Bracara Photonics (Diogo Aguiam, Joana Santos). It is an educational field-emission SEM simulator, not a calibrated twin of a named commercial column.</p>
+    <p>Imaging is an empirical model: focus, depth of field, astigmatism, detector contrast, and noise. Specimens are procedural chips, and a seed makes one specimen repeatable. The hackathon exposes the instrument through the public <code>semtwin</code> HTTP API and a Gymnasium environment.</p>
+    <ul>
+      <li><a href="https://virtual-sem-hackathon.bracara-photonics.com/guide?competition=sem-defect-hunt">Participant guide</a></li>
+      <li><a href="https://virtual-sem-hackathon.bracara-photonics.com/docs">API documentation</a></li>
+      <li><a href="https://virtual-sem.bracara-photonics.com/">Educational simulator</a></li>
+    </ul>
+
+    <h2>Scored record</h2>
     <p>On 17 December the twin graded one scored attempt on each of the nine tasks. Four were correct. The team total is 3597.12. Each score is the value the twin returned. A missed task scores zero, and that attempt cannot be retaken.</p>
     <div class="table-wrap">
       <table>
@@ -103,21 +124,7 @@
     </div>
     <p>The four correct runs used 24–56 actions and 22–57 seconds of instrument time. The loose-particle task was correct twice in practice and missed the scored run because the answer frame was not sharp enough. Gap particle, both track tasks, and cone angle had no practice pass before the scored attempt.</p>
     <ul>
-      <li><a href="writeup.html">Project writeup: approach, results, and postmortem</a></li>
       <li><a href="https://virtual-sem-hackathon.bracara-photonics.com/leaderboard?competition=sem-defect-hunt">Leaderboard</a></li>
-    </ul>
-
-    <h2>Problem</h2>
-    <p>One agent controls a virtual scanning electron microscope that starts misaligned, at an unknown place on the sample. It has to find or measure a defect: particles, cracks, broken connections, or fabrication defects.</p>
-    <p>There are four specimen types and nine tasks. Practice comes first. Scoring is one attempt per task, judged on accuracy and speed.</p>
-
-    <h2>Instrument</h2>
-    <p>The instrument is the Virtual SEM from INL and Bracara Photonics (Diogo Aguiam, Joana Santos). It is an educational field-emission SEM simulator, not a calibrated twin of a named commercial column.</p>
-    <p>Imaging is an empirical model: focus, depth of field, astigmatism, detector contrast, and noise. Specimens are procedural chips, and a seed makes one specimen repeatable. The hackathon exposes the instrument through the public <code>semtwin</code> HTTP API and a Gymnasium environment.</p>
-    <ul>
-      <li><a href="https://virtual-sem-hackathon.bracara-photonics.com/guide?competition=sem-defect-hunt">Participant guide</a></li>
-      <li><a href="https://virtual-sem-hackathon.bracara-photonics.com/docs">API documentation</a></li>
-      <li><a href="https://virtual-sem.bracara-photonics.com/">Educational simulator</a></li>
     </ul>
 
     <h2>Public links</h2>
