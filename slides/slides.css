@@ -117,3 +117,315 @@ h1 {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* Content slides */
+
+.stage.content {
+  background: #0c0b09;
+}
+
+.stage.content .side {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 45%);
+}
+
+.body {
+  position: absolute;
+  top: 7em;
+  left: 6em;
+  right: 6em;
+  bottom: 6em;
+}
+
+h2 {
+  margin: 0 0 0.6em;
+  font-size: 4.6em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+}
+
+.facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 56%;
+}
+
+.facts li {
+  margin: 0 0 1.1em;
+  padding-left: 1.1em;
+  border-left: 0.22em solid #c4551a;
+  font-size: 2.2em;
+  line-height: 1.3;
+}
+
+.facts li span {
+  display: block;
+  color: #cfc6b8;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 0.62em;
+  line-height: 1.4;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4em;
+  margin: 0 0 3.4em;
+}
+
+.col h3 {
+  margin: 0 0 0.5em;
+  color: #f4a261;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 1.5em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.col p {
+  margin: 0;
+  font-size: 2em;
+  line-height: 1.35;
+}
+
+.col p small {
+  display: block;
+  margin-top: 0.6em;
+  color: #cfc6b8;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 0.62em;
+  line-height: 1.4;
+}
+
+.gates {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 2em;
+  font-weight: 600;
+}
+
+.gates li {
+  padding: 0.45em 1em;
+  border: 0.08em solid #5c564c;
+  border-radius: 0.3em;
+}
+
+.gates li.end {
+  border-color: #c4551a;
+  color: #f4a261;
+}
+
+.gates .arrow {
+  padding: 0;
+  border: 0;
+  color: #8a8276;
+}
+
+.gate-note {
+  margin: 1em 0 0;
+  color: #cfc6b8;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 1.6em;
+}
+
+.results {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 4em;
+  align-items: start;
+}
+
+.results .score {
+  font-size: 7.5em;
+  margin-bottom: 0.25em;
+}
+
+.scores {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 2em;
+}
+
+.scores td {
+  padding: 0.35em 0;
+  border-bottom: 0.05em solid #3a342c;
+}
+
+.scores td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.scores tr.miss td {
+  color: #8a8276;
+}
+
+.frames {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2em;
+}
+
+.frames figure {
+  margin: 0;
+}
+
+.frames img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.frames figcaption {
+  margin-top: 0.4em;
+  color: #cfc6b8;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 1.4em;
+}
+
+.timeline {
+  position: relative;
+  height: 15em;
+  margin: 1em 0 3em;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+.timeline .axis {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7em;
+  height: 0.15em;
+  background: #5c564c;
+}
+
+.timeline .window {
+  position: absolute;
+  top: 6.2em;
+  height: 1.7em;
+  background: rgba(142, 202, 230, 0.25);
+  border: 0.1em solid #8ecae6;
+}
+
+.timeline .block {
+  position: absolute;
+  top: 6.2em;
+  height: 1.7em;
+  background: #c4551a;
+}
+
+.timeline .mark {
+  position: absolute;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.timeline .mark.left {
+  transform: none;
+  text-align: left;
+}
+
+.timeline .mark.up {
+  bottom: 9.4em;
+}
+
+.timeline .mark.down {
+  top: 8.6em;
+}
+
+.timeline .mark span {
+  display: block;
+  color: #cfc6b8;
+  font-size: 1.5em;
+  line-height: 1.3;
+}
+
+.timeline .mark b {
+  display: block;
+  color: #f3efe6;
+  font-size: 2em;
+  line-height: 1.1;
+}
+
+.timeline .mark.hot b {
+  color: #f4a261;
+}
+
+.timeline .tick {
+  position: absolute;
+  top: 6.2em;
+  width: 0.15em;
+  height: 1.7em;
+  background: #cfc6b8;
+}
+
+.timeline .gap {
+  position: absolute;
+  top: 3.6em;
+  transform: translateX(-50%);
+  color: #f4a261;
+  font-size: 1.7em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.lesson {
+  margin: 0 0 0.6em;
+  font-size: 3.2em;
+  line-height: 1.2;
+}
+
+.fixes {
+  margin: 0;
+  color: #cfc6b8;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 1.7em;
+  line-height: 1.5;
+}
+
+.pageno {
+  position: absolute;
+  right: 3em;
+  bottom: 2.4em;
+  color: #5c564c;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 1.2em;
+}
+
+/* Layout fixes */
+
+.side ~ .body h2 {
+  max-width: 58%;
+}
+
+.gates li {
+  white-space: nowrap;
+}
+
+.results .score {
+  font-size: 5.6em;
+  white-space: nowrap;
+}
+
+.gates {
+  gap: 0.7em;
+  font-size: 1.8em;
+}
