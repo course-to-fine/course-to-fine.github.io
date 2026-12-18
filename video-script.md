@@ -4,7 +4,7 @@ The narration is about 265 words: about 1:54 at a relaxed 140 words a minute, wh
 
 | Time | On screen | Narration | Words |
 |---|---|---|---|
-| 0:00–0:12 | **Title card** (`slides/open.html`) | Hi, I'm Brent Thorne, a spring 2026 graduate of UC Berkeley's Molecular Science and Software Engineering program, now working with John Brewer and the RoboCam group at San Francisco State. This is Course to Fine. | 35 |
+| 0:00–0:12 | **Title card** (`slides/open.html`) | Hi, I'm Brent Thorne, a spring 2026 graduate of UC Berkeley's Molecular Science and Software Engineering program, now working with Raymond Esquerra and the RoboCam group at San Francisco State. This is Course to Fine. | 35 |
 | 0:12–0:28 | MEMS mosaic (site hero), slow zoom | Our challenge was the Universal SEM Defect Hunt. An agent drives a virtual scanning electron microscope that starts misaligned, somewhere unknown on a chip. It has nine tasks: find or measure a defect, with one scored attempt each. | 38 |
 | 0:28–0:55 | Scroll the research docs, then the test suite running green | We spent the first 48 hours on the instrument, not the leaderboard. We mapped every control, studied image quality, and hardened the network interface so every stage move is read back and every write is traced. The code became a set of validation tests and confirmations. We turned those into a directed campaign, gated from sandbox to practice to freeze to scored. | 62 |
 | 0:55–1:15 | Leaderboard table on `writeup.html`, then the two scored answer frames | The result: four of nine correct, for 3597.12 points. Each solved run took 24 to 56 actions. What worked was treating every practice verdict as ground truth. A wrong diameter, or a "not sharp", told us exactly what to change next. | 41 |
