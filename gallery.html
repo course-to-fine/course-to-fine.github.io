@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery: defects and specimens</title>
+  <meta name="description" content="The sharpest frames our agent took of each defect on the Virtual SEM, and stitched mosaics of the four specimens.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="writeup">
+  <main>
+    <p class="crumb"><a href="./">Course to Fine</a> · <a href="writeup.html">Project writeup</a> · <a href="instrument.html">Operating the Virtual SEM</a></p>
+    <p class="kicker">Machine Learning for Microscopy Hackathon 3 · Universal SEM Defect Hunt</p>
+    <h1>Gallery: defects and specimens</h1>
+    <p class="lede">The sharpest frame the agent took of each defect, and stitched mosaics of the four specimens.</p>
+    <p>Every frame is 1024 × 768, so detail comes from magnification and focus. We scored about 5,700 frames from practice, probe and scored runs (mock-instrument runs excluded) by magnification and a noise-normalised edge measure, then picked from the top candidates by eye. Where we could, we chose frames the twin graded correct. The only processing is a linear contrast stretch between the 0.5th and 99.5th percentiles. Nothing is denoised or sharpened. Click any image for the full-size file.</p>
+
+    <h2>The four specimens</h2>
+    <p>5 × 5 tile surveys at 250×, 15 kV, secondary electrons (ETD), in a sandbox session. Each mosaic is about 1.7 mm across. The tile step was read off the overlaps by a vision model, so a few seams show.</p>
+    <div class="gallery">
+      <figure>
+        <a href="assets/gallery/mosaic-mems.jpg"><img src="assets/gallery/mosaic-mems.jpg" alt="Mosaic of the MEMS die: bond pads, a comb drive, a long toothed rack crossing the die, a gear train, a row of cantilevers of increasing length, and loose round particles." loading="lazy"></a>
+        <figcaption><strong>MEMS.</strong> Gears, a rack, a comb drive and cantilevers. The round beads are the particles that particle-find and particle-size look for.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/gallery/mosaic-soimems.jpg"><img src="assets/gallery/mosaic-soimems.jpg" alt="Mosaic of the SOI-MEMS die: a comb-drive actuator with a perforated proof mass, wired to bond pads on the left and right." loading="lazy"></a>
+        <figcaption><strong>SOI-MEMS.</strong> A comb-drive actuator wired to bond pads. The pad crack and the gap particle are on this die.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/gallery/mosaic-metalens.jpg"><img src="assets/gallery/mosaic-metalens.jpg" alt="Mosaic of the metalens die: a bright circular lens near the centre of a square chip, with a small square patch beside it." loading="lazy"></a>
+        <figcaption><strong>Metalens.</strong> The round lens holds the etched and unetched patches, and the pillars for the cone angle.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/gallery/mosaic-asic.jpg"><img src="assets/gallery/mosaic-asic.jpg" alt="Mosaic of the ASIC die: two rows of bond pads, a stepped window in the centre, and a bright striped block to the right." loading="lazy"></a>
+        <figcaption><strong>ASIC.</strong> Bond pads and the stepped window down through the metal layers, where the track crack and track short sit.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Defects the twin graded correct</h2>
+    <div class="gallery">
+      <figure>
+        <a href="assets/gallery/pad-crack.jpg"><img src="assets/gallery/pad-crack.jpg" alt="A square bond pad with a thin, dark horizontal crack across its middle." loading="lazy"></a>
+        <figcaption><strong>Pad crack</strong>, SOI-MEMS. The scored answer frame: 1,195×, field width 106 µm, 5 kV SE. A thin dark line inside one bond pad, found by a 500× pad survey. Scored attempt, correct.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/gallery/loose-particle.jpg"><img src="assets/gallery/loose-particle.jpg" alt="A round particle seen from above, with a bright rim on its lower edge and a soft shadow beneath it." loading="lazy"></a>
+        <figcaption><strong>Loose particle</strong>, MEMS. 3,383×, field width 37.5 µm, 5 kV SE. The bright rim is edge emission, and the soft shadow below shows the bead sits on the surface. Practice probe, correct.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/gallery/particle-diameter.jpg"><img src="assets/gallery/particle-diameter.jpg" alt="A round particle with a sharp bright edge on its right side and a dark shadow on the lower left." loading="lazy"></a>
+        <figcaption><strong>Particle diameter.</strong> 3,979×, field width 31.9 µm, 5 kV SE. The diameter that the twin accepted is where the rim falls to 50%. Practice, correct.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/gallery/patch-unetched.jpg"><img src="assets/gallery/patch-unetched.jpg" alt="A bright square patch on the metalens, surrounded by fine concentric rings." loading="lazy"></a>
+        <figcaption><strong>Unetched film patch</strong>, metalens. 931×, field width 136 µm, 3 kV SE. A bright square on the lens's ring pattern. Three earlier answers measured the lens's dark centre instead. Practice, correct.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/gallery/patch-etched.jpg"><img src="assets/gallery/patch-etched.jpg" alt="A dark square patch on the metalens; the lens rings around it beat into a moiré pattern." loading="lazy"></a>
+        <figcaption><strong>Etched patch</strong>, metalens. 1,575×, field width 80.6 µm, 3 kV SE. A dark square measured by an edge fit. The lens rings are finer than the pixel spacing, so they show as moiré. Practice, correct.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Defects we reached but did not pass</h2>
+    <div class="gallery">
+      <figure>
+        <a href="assets/gallery/gap-particle.jpg"><img src="assets/gallery/gap-particle.jpg" alt="A small bright particle sitting in the dark gap between two comb fingers." loading="lazy"></a>
+        <figcaption><strong>Gap particle</strong>, SOI-MEMS. 7,065×, field width 18 µm, 5 kV SE. The particle sits in the gap between two comb fingers, and the agent put the beam on it. The twin replied “target not sharp”: no focus, magnification or spot we tried made it sharp enough. Practice probe.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/gallery/metalens-rings-crop.jpg"><img src="assets/gallery/metalens-rings-crop.jpg" alt="Close-up of the metalens centre: concentric Fresnel rings, getting narrower outward, and a single small particle." loading="lazy"></a>
+        <figcaption><strong>Metalens centre at full resolution</strong>, 0.155 µm per pixel, 800×, 15 kV SE. The Fresnel zones get narrower outward. One stray particle sits on the rings. The cone-angle pillars stayed unresolved at every setting we tried, up to 30,000×. A crop of the mosaic below.</figcaption>
+      </figure>
+    </div>
+    <p>The ASIC tasks failed because we never identified the M3 and M4 layers. The same spot in the stepped window shows why the beam energy matters:</p>
+    <div class="gallery">
+      <figure>
+        <a href="assets/gallery/asic-bse-15kv.jpg"><img src="assets/gallery/asic-bse-15kv.jpg" alt="Backscatter image of the ASIC window in vertical bands; some bands show fine horizontal lines and others fine vertical wires." loading="lazy"></a>
+        <figcaption><strong>15 kV, backscatter.</strong> 800×, field width 159 µm. The deeper beam shows buried horizontal wiring under the bands, crossing the vertical wires.</figcaption>
+      </figure>
+      <figure>
+        <a href="assets/gallery/asic-se-5kv.jpg"><img src="assets/gallery/asic-se-5kv.jpg" alt="Secondary-electron image of the same ASIC window: the bands are mottled, and the horizontal wiring is not visible." loading="lazy"></a>
+        <figcaption><strong>5 kV, secondary electrons.</strong> The same field shows only surface mottle and charging; the buried wiring is hidden. Which band is M3 or M4 is still unconfirmed.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Metalens, stitched at 800×</h2>
+    <figure>
+      <a href="assets/gallery/metalens-rings-full.jpg"><img src="assets/gallery/metalens-rings.jpg" alt="Mosaic of the whole metalens at 800 times: a large disc of concentric Fresnel rings with a dark central zone, a square patch to the right, and a few small particles." loading="lazy"></a>
+      <figcaption>Twenty-five 800× tiles at 15 kV SE, about 540 × 500 µm in all. The full-size file is 3,482 × 3,226 pixels at 0.155 µm per pixel. We placed the tiles by stage position, matched each tile's brightness offset to its neighbours in the overlaps, and feathered the seams. Faint horizontal seams remain, and a few micrometres of misregistration between rows shows at the lens edge. Click for the full-size file.</figcaption>
+    </figure>
+
+    <ul>
+      <li><a href="./">Back to the team page</a></li>
+      <li><a href="instrument.html">Operating the Virtual SEM, and what each defect took</a></li>
+    </ul>
+  </main>
+</body>
+</html>

@@ -409,3 +409,26 @@ table.notes td {
 .writeup ul.points {
   margin-bottom: 0.75rem;
 }
+
+/* Gallery page */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 0.85rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery figcaption strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
